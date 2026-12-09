@@ -1,44 +1,13 @@
+"""Wrapper script for data cleaning step (delegates to churn_analytics.cleaning)."""
+
 from pathlib import Path
-import pandas as pd
+import sys
 
-BASE_DIR = Path(__file__).resolve().parents[2]
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(PROJECT_ROOT / "src"))
 
-# Load Dataset
-file_path = BASE_DIR / "Data" / "Raw Data" / "BankChurners.csv"
-df = pd.read_csv(file_path)
+from churn_analytics.cleaning import clean_dataset, enrich_for_powerbi  # noqa: E402
 
-print("=" * 60)
-print("DATA CLEANING REPORT")
-print("=" * 60)
-
-# Original Shape
-print("\nOriginal Shape:", df.shape)
-
-# Missing Values
-print("\nMissing Values:")
-print(df.isnull().sum())
-
-# Duplicate Rows
-duplicates = df.duplicated().sum()
-print("\nDuplicate Rows:", duplicates)
-
-# Drop unnecessary Naive Bayes columns
-drop_cols = [
-    "Naive_Bayes_Classifier_Attrition_Flag_Card_Category_Contacts_Count_12_mon_Dependent_count_Education_Level_Months_Inactive_12_mon_1",
-    "Naive_Bayes_Classifier_Attrition_Flag_Card_Category_Contacts_Count_12_mon_Dependent_count_Education_Level_Months_Inactive_12_mon_2"
-]
-
-df.drop(columns=drop_cols, inplace=True)
-
-print("\nNew Shape:", df.shape)
-
-# Save Cleaned Dataset
-output_path = BASE_DIR / "Data" / "Cleaned Data" / "BankChurners_Cleaned.csv"
-output_path.parent.mkdir(parents=True, exist_ok=True)
-
-df.to_csv(output_path, index=False)
-
-print("\n Cleaned dataset saved successfully!")
-print(output_path)
-
-# py BankChurners.py
+if __name__ == "__main__":
+    df_cleaned = clean_dataset()
+    enrich_for_powerbi(df_cleaned)

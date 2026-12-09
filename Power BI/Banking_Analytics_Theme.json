@@ -1,0 +1,64 @@
+{
+  "name": "Credit Card Banking Analytics Theme",
+  "dataColors": [
+    "#1E5AA8",
+    "#D94848",
+    "#2E8B57",
+    "#D97706",
+    "#0F766E",
+    "#64748B",
+    "#4F46E5",
+    "#0284C7"
+  ],
+  "background": "#F8FAFC",
+  "foreground": "#0F172A",
+  "tableAccent": "#1E5AA8",
+  "good": "#2E8B57",
+  "neutral": "#D97706",
+  "bad": "#D94848",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "color": { "solid": { "color": "#FFFFFF" } },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": { "solid": { "color": "#E2E8F0" } },
+            "radius": 8
+          }
+        ],
+        "title": [
+          {
+            "show": true,
+            "fontColor": { "solid": { "color": "#0F172A" } },
+            "fontFamily": "Segoe UI Semibold",
+            "fontSize": 12
+          }
+        ]
+      }
+    },
+    "card": {
+      "*": {
+        "labels": [
+          {
+            "color": { "solid": { "color": "#1B365D" } },
+            "fontFamily": "Segoe UI Bold",
+            "fontSize": 24
+          }
+        ],
+        "categoryLabels": [
+          {
+            "color": { "solid": { "color": "#475569" } },
+            "fontFamily": "Segoe UI",
+            "fontSize": 11
+          }
+        ]
+      }
+    }
+  }
+}

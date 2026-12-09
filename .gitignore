@@ -1,34 +1,29 @@
-# Power BI / Power Query
+# Environment variables / secrets
+.env
+.env.*
+!.env.example
+
+# Power BI local/cache files
 *.pbi
 *.pbix.bak
 *.pbit.bak
-
-# Power BI local/cache files
 .cache/
-*.tmp
-*.temp
 
-# Power BI deployment/local files
-bin/
-obj/
-
-# Python files (if used in your Power BI project)
+# Python artifacts
 __pycache__/
 *.py[cod]
 *.pyo
-
-# Jupyter Notebook
-.ipynb_checkpoints/
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+build/
 
 # Virtual environments
 venv/
 env/
 .venv/
-
-# Environment variables / secrets
-.env
-.env.*
-!.env.example
 
 # Excel temporary files
 ~$*.xlsx
@@ -40,20 +35,18 @@ env/
 Thumbs.db
 desktop.ini
 
-# VS Code
+# IDE
 .vscode/
-
-# Visual Studio
 .vs/
+.idea/
 
-# Logs
+# Logs & temporary files
 *.log
-
-# Temporary files
 *.bak
 *.swp
 *.swo
 *.tmp
+*.temp
 
 # Credentials / configuration
 credentials.json

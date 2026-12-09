@@ -1,0 +1,118 @@
+// =============================================================================
+// Credit Card Customer Churn Analytics - DAX Measures Library
+// Target Table: BankChurners_PowerBI (Data/PowerBI/BankChurners_PowerBI.csv)
+// =============================================================================
+
+// --- 1. Core Portfolio KPIs ---
+
+Total Customers =
+COUNTROWS(BankChurners_PowerBI)
+
+Active Customers =
+CALCULATE(
+    [Total Customers],
+    BankChurners_PowerBI[Attrition_Flag] = "Existing Customer"
+)
+
+Churned Customers =
+CALCULATE(
+    [Total Customers],
+    BankChurners_PowerBI[Attrition_Flag] = "Attrited Customer"
+)
+
+Churn Rate % =
+DIVIDE([Churned Customers], [Total Customers], 0)
+
+Retention Rate % =
+DIVIDE([Active Customers], [Total Customers], 0)
+
+Portfolio Churn Rate Benchmark =
+CALCULATE(
+    [Churn Rate %],
+    ALL(BankChurners_PowerBI)
+)
+
+Churn Rate Variance vs Portfolio =
+[Churn Rate %] - [Portfolio Churn Rate Benchmark]
+
+// --- 2. Financial & Credit Portfolio Measures ---
+
+Average Credit Limit =
+AVERAGE(BankChurners_PowerBI[Credit_Limit])
+
+Total Credit Exposure =
+SUM(BankChurners_PowerBI[Credit_Limit])
+
+Average Revolving Balance =
+AVERAGE(BankChurners_PowerBI[Total_Revolving_Bal])
+
+Average Open To Buy =
+AVERAGE(BankChurners_PowerBI[Avg_Open_To_Buy])
+
+Average Utilization Ratio =
+AVERAGE(BankChurners_PowerBI[Avg_Utilization_Ratio])
+
+// --- 3. Transaction & Engagement Measures ---
+
+Total Transaction Volume =
+SUM(BankChurners_PowerBI[Total_Trans_Amt])
+
+Average Transaction Amount =
+AVERAGE(BankChurners_PowerBI[Total_Trans_Amt])
+
+Average Transaction Count =
+AVERAGE(BankChurners_PowerBI[Total_Trans_Ct])
+
+Average Spend Per Transaction =
+DIVIDE(
+    SUM(BankChurners_PowerBI[Total_Trans_Amt]),
+    SUM(BankChurners_PowerBI[Total_Trans_Ct]),
+    0
+)
+
+Active Avg Transaction Amount =
+CALCULATE(
+    [Average Transaction Amount],
+    BankChurners_PowerBI[Attrition_Flag] = "Existing Customer"
+)
+
+Churned Avg Transaction Amount =
+CALCULATE(
+    [Average Transaction Amount],
+    BankChurners_PowerBI[Attrition_Flag] = "Attrited Customer"
+)
+
+Transaction Spend Gap =
+[Active Avg Transaction Amount] - [Churned Avg Transaction Amount]
+
+Average Inactive Months =
+AVERAGE(BankChurners_PowerBI[Months_Inactive_12_mon])
+
+Average Service Contacts =
+AVERAGE(BankChurners_PowerBI[Contacts_Count_12_mon])
+
+// --- 4. Risk Segmentation & Retention Measures ---
+
+At-Risk Active Customers =
+CALCULATE(
+    [Active Customers],
+    FILTER(
+        BankChurners_PowerBI,
+        BankChurners_PowerBI[Months_Inactive_12_mon] >= 3
+            || BankChurners_PowerBI[Contacts_Count_12_mon] >= 4
+            || (
+                BankChurners_PowerBI[Total_Trans_Ct] <= 40
+                    && BankChurners_PowerBI[Avg_Utilization_Ratio] <= 0.20
+            )
+    )
+)
+
+At-Risk Share of Active % =
+DIVIDE([At-Risk Active Customers], [Active Customers], 0)
+
+High-Risk Churn Color =
+IF(
+    [Churn Rate %] > [Portfolio Churn Rate Benchmark],
+    "#D94848",
+    "#1E5AA8"
+)

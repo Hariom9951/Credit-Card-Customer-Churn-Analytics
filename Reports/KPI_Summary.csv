@@ -1,0 +1,11 @@
+KPI,Value,Unit
+Total Customers,10127.0,count
+Active Customers,8500.0,count
+Churned Customers,1627.0,count
+Customer Churn Rate,16.07,%
+Customer Retention Rate,83.93,%
+Average Credit Limit,8631.95,USD
+Average Transaction Amount,4404.09,USD
+Average Transaction Count,64.86,count
+Average Utilization Ratio,27.49,%
+Average Revolving Balance,1162.81,USD

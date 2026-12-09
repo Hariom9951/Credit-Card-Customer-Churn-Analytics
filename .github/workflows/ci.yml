@@ -1,0 +1,87 @@
+name: Credit Card Churn Analytics CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  pipeline-and-tests:
+    name: Python Pipeline & Automated Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Execute full Python analytics pipeline
+        run: python run_pipeline.py
+
+      - name: Verify generated reports and visualizations
+        run: |
+          test -s "Data/Cleaned Data/BankChurners_Cleaned.csv"
+          test -s "Data/PowerBI/BankChurners_PowerBI.csv"
+          test -s "Reports/EDA_Report.txt"
+          test -s "Reports/Statistical_Analysis_Report.csv"
+          test -s "Reports/KPI_Summary.csv"
+          test -s "Reports/Segmented_Churn_Analysis.csv"
+          test -s "Reports/analysis_insights.json"
+          test "$(ls -1 Visualizations/*.png | wc -l)" -eq 14
+
+      - name: Run automated test suite
+        run: python -m pytest -v
+
+  mysql-integration:
+    name: Isolated MySQL 8.0 Integration Test
+    runs-on: ubuntu-latest
+
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: ci_test_password
+          MYSQL_DATABASE: credit_card_churn
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -pci_test_password"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run Python pipeline + MySQL load, views, SQL suite & KPI parity check
+        env:
+          MYSQL_HOST: 127.0.0.1
+          MYSQL_PORT: "3306"
+          MYSQL_USER: root
+          MYSQL_PASSWORD: ci_test_password
+          MYSQL_DATABASE: credit_card_churn
+        run: python run_pipeline.py --with-db --skip-viz

@@ -1,11 +1,10 @@
 ================================================================================
- CREDIT CARD CUSTOMER CHURN ANALYSIS - EDA 
+ CREDIT CARD CUSTOMER CHURN ANALYSIS - EDA REPORT
 ================================================================================
 
-1. DATASET SHAPE
-(10127, 21)
+1. DATASET SHAPE: (10127, 21)
 
-2. DATA TYPES
+2. DATA TYPES:
 CLIENTNUM                     int64
 Attrition_Flag               object
 Customer_Age                  int64
@@ -27,12 +26,8 @@ Total_Trans_Amt               int64
 Total_Trans_Ct                int64
 Total_Ct_Chng_Q4_Q1         float64
 Avg_Utilization_Ratio       float64
-dtype: object
 
-3. COLUMN NAMES
-['CLIENTNUM', 'Attrition_Flag', 'Customer_Age', 'Gender', 'Dependent_count', 'Education_Level', 'Marital_Status', 'Income_Category', 'Card_Category', 'Months_on_book', 'Total_Relationship_Count', 'Months_Inactive_12_mon', 'Contacts_Count_12_mon', 'Credit_Limit', 'Total_Revolving_Bal', 'Avg_Open_To_Buy', 'Total_Amt_Chng_Q4_Q1', 'Total_Trans_Amt', 'Total_Trans_Ct', 'Total_Ct_Chng_Q4_Q1', 'Avg_Utilization_Ratio']
-
-4. MISSING VALUES
+3. MISSING VALUES:
 CLIENTNUM                   0
 Attrition_Flag              0
 Customer_Age                0
@@ -54,340 +49,94 @@ Total_Trans_Amt             0
 Total_Trans_Ct              0
 Total_Ct_Chng_Q4_Q1         0
 Avg_Utilization_Ratio       0
-dtype: int64
 
-5. DUPLICATE RECORDS
-Duplicate Rows : 0
+4. DUPLICATE RECORDS: 0
 
-6. DESCRIPTIVE STATISTICS
-                            count          mean  ...           75%           max
-CLIENTNUM                 10127.0  7.391776e+08  ...  7.731435e+08  8.283431e+08
-Customer_Age              10127.0  4.632596e+01  ...  5.200000e+01  7.300000e+01
-Dependent_count           10127.0  2.346203e+00  ...  3.000000e+00  5.000000e+00
-Months_on_book            10127.0  3.592841e+01  ...  4.000000e+01  5.600000e+01
-Total_Relationship_Count  10127.0  3.812580e+00  ...  5.000000e+00  6.000000e+00
-Months_Inactive_12_mon    10127.0  2.341167e+00  ...  3.000000e+00  6.000000e+00
-Contacts_Count_12_mon     10127.0  2.455317e+00  ...  3.000000e+00  6.000000e+00
-Credit_Limit              10127.0  8.631954e+03  ...  1.106750e+04  3.451600e+04
-Total_Revolving_Bal       10127.0  1.162814e+03  ...  1.784000e+03  2.517000e+03
-Avg_Open_To_Buy           10127.0  7.469140e+03  ...  9.859000e+03  3.451600e+04
-Total_Amt_Chng_Q4_Q1      10127.0  7.599407e-01  ...  8.590000e-01  3.397000e+00
-Total_Trans_Amt           10127.0  4.404086e+03  ...  4.741000e+03  1.848400e+04
-Total_Trans_Ct            10127.0  6.485869e+01  ...  8.100000e+01  1.390000e+02
-Total_Ct_Chng_Q4_Q1       10127.0  7.122224e-01  ...  8.180000e-01  3.714000e+00
-Avg_Utilization_Ratio     10127.0  2.748936e-01  ...  5.030000e-01  9.990000e-01
+5. DESCRIPTIVE STATISTICS:
+                            count          mean          std          min           25%           50%           75%           max
+CLIENTNUM                 10127.0  7.391776e+08  36903783.45  708082083.0  7.130368e+08  7.179264e+08  7.731435e+08  8.283431e+08
+Customer_Age              10127.0  4.633000e+01         8.02         26.0  4.100000e+01  4.600000e+01  5.200000e+01  7.300000e+01
+Dependent_count           10127.0  2.350000e+00         1.30          0.0  1.000000e+00  2.000000e+00  3.000000e+00  5.000000e+00
+Months_on_book            10127.0  3.593000e+01         7.99         13.0  3.100000e+01  3.600000e+01  4.000000e+01  5.600000e+01
+Total_Relationship_Count  10127.0  3.810000e+00         1.55          1.0  3.000000e+00  4.000000e+00  5.000000e+00  6.000000e+00
+Months_Inactive_12_mon    10127.0  2.340000e+00         1.01          0.0  2.000000e+00  2.000000e+00  3.000000e+00  6.000000e+00
+Contacts_Count_12_mon     10127.0  2.460000e+00         1.11          0.0  2.000000e+00  2.000000e+00  3.000000e+00  6.000000e+00
+Credit_Limit              10127.0  8.631950e+03      9088.78       1438.3  2.555000e+03  4.549000e+03  1.106750e+04  3.451600e+04
+Total_Revolving_Bal       10127.0  1.162810e+03       814.99          0.0  3.590000e+02  1.276000e+03  1.784000e+03  2.517000e+03
+Avg_Open_To_Buy           10127.0  7.469140e+03      9090.69          3.0  1.324500e+03  3.474000e+03  9.859000e+03  3.451600e+04
+Total_Amt_Chng_Q4_Q1      10127.0  7.600000e-01         0.22          0.0  6.300000e-01  7.400000e-01  8.600000e-01  3.400000e+00
+Total_Trans_Amt           10127.0  4.404090e+03      3397.13        510.0  2.155500e+03  3.899000e+03  4.741000e+03  1.848400e+04
+Total_Trans_Ct            10127.0  6.486000e+01        23.47         10.0  4.500000e+01  6.700000e+01  8.100000e+01  1.390000e+02
+Total_Ct_Chng_Q4_Q1       10127.0  7.100000e-01         0.24          0.0  5.800000e-01  7.000000e-01  8.200000e-01  3.710000e+00
+Avg_Utilization_Ratio     10127.0  2.700000e-01         0.28          0.0  2.000000e-02  1.800000e-01  5.000000e-01  1.000000e+00
 
-[15 rows x 8 columns]
+6. CATEGORICAL DISTRIBUTIONS:
 
-7. CATEGORICAL COLUMN ANALYSIS
+--- Attrition_Flag ---
+                   Count  Percentage
+Attrition_Flag                      
+Existing Customer   8500       83.93
+Attrited Customer   1627       16.07
 
-------------------------------------------------------------
-Column : Attrition_Flag
-------------------------------------------------------------
-Attrition_Flag
-Existing Customer    8500
-Attrited Customer    1627
-Name: count, dtype: int64
+--- Gender ---
+        Count  Percentage
+Gender                   
+F        5358       52.91
+M        4769       47.09
 
-Percentage
-Attrition_Flag
-Existing Customer    83.93
-Attrited Customer    16.07
-Name: proportion, dtype: float64
+--- Education_Level ---
+                 Count  Percentage
+Education_Level                   
+Graduate          3128       30.89
+High School       2013       19.88
+Unknown           1519       15.00
+Uneducated        1487       14.68
+College           1013       10.00
+Post-Graduate      516        5.10
+Doctorate          451        4.45
 
-------------------------------------------------------------
-Column : Gender
-------------------------------------------------------------
-Gender
-F    5358
-M    4769
-Name: count, dtype: int64
+--- Marital_Status ---
+                Count  Percentage
+Marital_Status                   
+Married          4687       46.28
+Single           3943       38.94
+Unknown           749        7.40
+Divorced          748        7.39
 
-Percentage
-Gender
-F    52.91
-M    47.09
-Name: proportion, dtype: float64
+--- Income_Category ---
+                 Count  Percentage
+Income_Category                   
+Less than $40K    3561       35.16
+$40K - $60K       1790       17.68
+$80K - $120K      1535       15.16
+$60K - $80K       1402       13.84
+Unknown           1112       10.98
+$120K +            727        7.18
 
-------------------------------------------------------------
-Column : Education_Level
-------------------------------------------------------------
-Education_Level
-Graduate         3128
-High School      2013
-Unknown          1519
-Uneducated       1487
-College          1013
-Post-Graduate     516
-Doctorate         451
-Name: count, dtype: int64
+--- Card_Category ---
+               Count  Percentage
+Card_Category                   
+Blue            9436       93.18
+Silver           555        5.48
+Gold             116        1.15
+Platinum          20        0.20
 
-Percentage
-Education_Level
-Graduate         30.89
-High School      19.88
-Unknown          15.00
-Uneducated       14.68
-College          10.00
-Post-Graduate     5.10
-Doctorate         4.45
-Name: proportion, dtype: float64
+7. CORRELATION MATRIX (NUMERIC):
+                          CLIENTNUM  Customer_Age  Dependent_count  Months_on_book  Total_Relationship_Count  Months_Inactive_12_mon  Contacts_Count_12_mon  Credit_Limit  Total_Revolving_Bal  Avg_Open_To_Buy  Total_Amt_Chng_Q4_Q1  Total_Trans_Amt  Total_Trans_Ct  Total_Ct_Chng_Q4_Q1  Avg_Utilization_Ratio
+CLIENTNUM                     1.000         0.008            0.007           0.135                     0.007                   0.006                  0.006         0.006                0.001            0.006                 0.017           -0.020          -0.003                0.008                  0.000
+Customer_Age                  0.008         1.000           -0.122           0.789                    -0.011                   0.054                 -0.018         0.002                0.015            0.001                -0.062           -0.046          -0.067               -0.012                  0.007
+Dependent_count               0.007        -0.122            1.000          -0.103                    -0.039                  -0.011                 -0.041         0.068               -0.003            0.068                -0.035            0.025           0.050                0.011                 -0.037
+Months_on_book                0.135         0.789           -0.103           1.000                    -0.009                   0.074                 -0.011         0.008                0.009            0.007                -0.049           -0.039          -0.050               -0.014                 -0.008
+Total_Relationship_Count      0.007        -0.011           -0.039          -0.009                     1.000                  -0.004                  0.055        -0.071                0.014           -0.073                 0.050           -0.347          -0.242                0.041                  0.068
+Months_Inactive_12_mon        0.006         0.054           -0.011           0.074                    -0.004                   1.000                  0.029        -0.020               -0.042           -0.017                -0.032           -0.037          -0.043               -0.039                 -0.008
+Contacts_Count_12_mon         0.006        -0.018           -0.041          -0.011                     0.055                   0.029                  1.000         0.021               -0.054            0.026                -0.024           -0.113          -0.152               -0.095                 -0.055
+Credit_Limit                  0.006         0.002            0.068           0.008                    -0.071                  -0.020                  0.021         1.000                0.042            0.996                 0.013            0.172           0.076               -0.002                 -0.483
+Total_Revolving_Bal           0.001         0.015           -0.003           0.009                     0.014                  -0.042                 -0.054         0.042                1.000           -0.047                 0.058            0.064           0.056                0.090                  0.624
+Avg_Open_To_Buy               0.006         0.001            0.068           0.007                    -0.073                  -0.017                  0.026         0.996               -0.047            1.000                 0.008            0.166           0.071               -0.010                 -0.539
+Total_Amt_Chng_Q4_Q1          0.017        -0.062           -0.035          -0.049                     0.050                  -0.032                 -0.024         0.013                0.058            0.008                 1.000            0.040           0.005                0.384                  0.035
+Total_Trans_Amt              -0.020        -0.046            0.025          -0.039                    -0.347                  -0.037                 -0.113         0.172                0.064            0.166                 0.040            1.000           0.807                0.086                 -0.083
+Total_Trans_Ct               -0.003        -0.067            0.050          -0.050                    -0.242                  -0.043                 -0.152         0.076                0.056            0.071                 0.005            0.807           1.000                0.112                  0.003
+Total_Ct_Chng_Q4_Q1           0.008        -0.012            0.011          -0.014                     0.041                  -0.039                 -0.095        -0.002                0.090           -0.010                 0.384            0.086           0.112                1.000                  0.074
+Avg_Utilization_Ratio         0.000         0.007           -0.037          -0.008                     0.068                  -0.008                 -0.055        -0.483                0.624           -0.539                 0.035           -0.083           0.003                0.074                  1.000
 
-------------------------------------------------------------
-Column : Marital_Status
-------------------------------------------------------------
-Marital_Status
-Married     4687
-Single      3943
-Unknown      749
-Divorced     748
-Name: count, dtype: int64
-
-Percentage
-Marital_Status
-Married     46.28
-Single      38.94
-Unknown      7.40
-Divorced     7.39
-Name: proportion, dtype: float64
-
-------------------------------------------------------------
-Column : Income_Category
-------------------------------------------------------------
-Income_Category
-Less than $40K    3561
-$40K - $60K       1790
-$80K - $120K      1535
-$60K - $80K       1402
-Unknown           1112
-$120K +            727
-Name: count, dtype: int64
-
-Percentage
-Income_Category
-Less than $40K    35.16
-$40K - $60K       17.68
-$80K - $120K      15.16
-$60K - $80K       13.84
-Unknown           10.98
-$120K +            7.18
-Name: proportion, dtype: float64
-
-------------------------------------------------------------
-Column : Card_Category
-------------------------------------------------------------
-Card_Category
-Blue        9436
-Silver       555
-Gold         116
-Platinum      20
-Name: count, dtype: int64
-
-Percentage
-Card_Category
-Blue        93.18
-Silver       5.48
-Gold         1.15
-Platinum     0.20
-Name: proportion, dtype: float64
-
-8. NUMERICAL COLUMN ANALYSIS
-
-------------------------------------------------------------
-Column : CLIENTNUM
-------------------------------------------------------------
-Minimum : 708082083
-Maximum : 828343083
-Mean : 739177606.33
-Median : 717926358.0
-Standard Deviation : 36903783.45
-
-------------------------------------------------------------
-Column : Customer_Age
-------------------------------------------------------------
-Minimum : 26
-Maximum : 73
-Mean : 46.33
-Median : 46.0
-Standard Deviation : 8.02
-
-------------------------------------------------------------
-Column : Dependent_count
-------------------------------------------------------------
-Minimum : 0
-Maximum : 5
-Mean : 2.35
-Median : 2.0
-Standard Deviation : 1.3
-
-------------------------------------------------------------
-Column : Months_on_book
-------------------------------------------------------------
-Minimum : 13
-Maximum : 56
-Mean : 35.93
-Median : 36.0
-Standard Deviation : 7.99
-
-------------------------------------------------------------
-Column : Total_Relationship_Count
-------------------------------------------------------------
-Minimum : 1
-Maximum : 6
-Mean : 3.81
-Median : 4.0
-Standard Deviation : 1.55
-
-------------------------------------------------------------
-Column : Months_Inactive_12_mon
-------------------------------------------------------------
-Minimum : 0
-Maximum : 6
-Mean : 2.34
-Median : 2.0
-Standard Deviation : 1.01
-
-------------------------------------------------------------
-Column : Contacts_Count_12_mon
-------------------------------------------------------------
-Minimum : 0
-Maximum : 6
-Mean : 2.46
-Median : 2.0
-Standard Deviation : 1.11
-
-------------------------------------------------------------
-Column : Credit_Limit
-------------------------------------------------------------
-Minimum : 1438.3
-Maximum : 34516.0
-Mean : 8631.95
-Median : 4549.0
-Standard Deviation : 9088.78
-
-------------------------------------------------------------
-Column : Total_Revolving_Bal
-------------------------------------------------------------
-Minimum : 0
-Maximum : 2517
-Mean : 1162.81
-Median : 1276.0
-Standard Deviation : 814.99
-
-------------------------------------------------------------
-Column : Avg_Open_To_Buy
-------------------------------------------------------------
-Minimum : 3.0
-Maximum : 34516.0
-Mean : 7469.14
-Median : 3474.0
-Standard Deviation : 9090.69
-
-------------------------------------------------------------
-Column : Total_Amt_Chng_Q4_Q1
-------------------------------------------------------------
-Minimum : 0.0
-Maximum : 3.397
-Mean : 0.76
-Median : 0.74
-Standard Deviation : 0.22
-
-------------------------------------------------------------
-Column : Total_Trans_Amt
-------------------------------------------------------------
-Minimum : 510
-Maximum : 18484
-Mean : 4404.09
-Median : 3899.0
-Standard Deviation : 3397.13
-
-------------------------------------------------------------
-Column : Total_Trans_Ct
-------------------------------------------------------------
-Minimum : 10
-Maximum : 139
-Mean : 64.86
-Median : 67.0
-Standard Deviation : 23.47
-
-------------------------------------------------------------
-Column : Total_Ct_Chng_Q4_Q1
-------------------------------------------------------------
-Minimum : 0.0
-Maximum : 3.714
-Mean : 0.71
-Median : 0.7
-Standard Deviation : 0.24
-
-------------------------------------------------------------
-Column : Avg_Utilization_Ratio
-------------------------------------------------------------
-Minimum : 0.0
-Maximum : 0.999
-Mean : 0.27
-Median : 0.18
-Standard Deviation : 0.28
-
-9. CORRELATION MATRIX
-                          CLIENTNUM  ...  Avg_Utilization_Ratio
-CLIENTNUM                  1.000000  ...               0.000266
-Customer_Age               0.007613  ...               0.007114
-Dependent_count            0.006772  ...              -0.037135
-Months_on_book             0.134588  ...              -0.007541
-Total_Relationship_Count   0.006907  ...               0.067663
-Months_Inactive_12_mon     0.005729  ...              -0.007503
-Contacts_Count_12_mon      0.005694  ...              -0.055471
-Credit_Limit               0.005708  ...              -0.482965
-Total_Revolving_Bal        0.000825  ...               0.624022
-Avg_Open_To_Buy            0.005633  ...              -0.538808
-Total_Amt_Chng_Q4_Q1       0.017369  ...               0.035235
-Total_Trans_Amt           -0.019692  ...              -0.083034
-Total_Trans_Ct            -0.002961  ...               0.002838
-Total_Ct_Chng_Q4_Q1        0.007696  ...               0.074143
-Avg_Utilization_Ratio      0.000266  ...               1.000000
-
-[15 rows x 15 columns]
-
-10. CUSTOMER CHURN
-Attrition_Flag
-Existing Customer    8500
-Attrited Customer    1627
-Name: count, dtype: int64
-
-Percentage
-Attrition_Flag
-Existing Customer    83.93
-Attrited Customer    16.07
-Name: proportion, dtype: float64
-
-11. UNIQUE VALUES
-Attrition_Flag : 2
-Gender : 2
-Education_Level : 7
-Marital_Status : 4
-Income_Category : 6
-Card_Category : 4
-
-12. FIRST 5 ROWS
-   CLIENTNUM     Attrition_Flag  ...  Total_Ct_Chng_Q4_Q1 Avg_Utilization_Ratio
-0  768805383  Existing Customer  ...                1.625                 0.061
-1  818770008  Existing Customer  ...                3.714                 0.105
-2  713982108  Existing Customer  ...                2.333                 0.000
-3  769911858  Existing Customer  ...                2.333                 0.760
-4  709106358  Existing Customer  ...                2.500                 0.000
-
-[5 rows x 21 columns]
-
-13. LAST 5 ROWS
-       CLIENTNUM     Attrition_Flag  ...  Total_Ct_Chng_Q4_Q1 Avg_Utilization_Ratio
-10122  772366833  Existing Customer  ...                0.857                 0.462
-10123  710638233  Attrited Customer  ...                0.683                 0.511
-10124  716506083  Attrited Customer  ...                0.818                 0.000
-10125  717406983  Attrited Customer  ...                0.722                 0.000
-10126  714337233  Attrited Customer  ...                0.649                 0.189
-
-[5 rows x 21 columns]
-
-================================================================================
-EDA COMPLETED SUCCESSFULLY
 ================================================================================
